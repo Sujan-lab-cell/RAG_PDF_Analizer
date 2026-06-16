@@ -12,6 +12,7 @@ function Home() {
   const [isLoading, setIsLoading]           = useState(false)
   const [activeDocument, setActiveDocument] = useState(null)
   const [chatHistory, setChatHistory]       = useState([])
+  const [activeChatId, setActiveChatId]     = useState(null)
   const [sidebarOpen, setSidebarOpen]       = useState(false)
   const uploadRef                           = useRef(null)
 
@@ -53,11 +54,11 @@ function Home() {
         ),
       )
 
-      setChatHistory((prev) => [
-        { id: crypto.randomUUID(), title: trimmed.slice(0, 40) },
-        ...prev,
-      ])
-    } catch {
+      setChatHistory((prev) => {
+        const newChat = { id: crypto.randomUUID(), title: trimmed.slice(0, 40) }
+        setActiveChatId(newChat.id)
+        return [newChat, ...prev]
+      })    } catch {
       setMessages((prev) =>
         prev.map((msg) =>
           msg.id === thinkingId
@@ -78,6 +79,22 @@ function Home() {
   function handleNewChat() {
     setMessages([])
     setActiveDocument(null)
+    setActiveChatId(null)
+  }
+
+  function handleSelectChat(chat) {
+    setActiveChatId(chat.id)
+    setSidebarOpen(false)
+  }
+
+  function handleDeleteChat(chatId) {
+    setChatHistory((prev) => prev.filter((c) => c.id !== chatId))
+    // If the deleted chat was active, clear the window
+    if (activeChatId === chatId) {
+      setMessages([])
+      setActiveDocument(null)
+      setActiveChatId(null)
+    }
   }
 
   return (
@@ -95,8 +112,10 @@ function Home() {
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
           chatHistory={chatHistory}
+          activeChatId={activeChatId}
           onNewChat={handleNewChat}
-          onSelectChat={() => {}}
+          onSelectChat={handleSelectChat}
+          onDeleteChat={handleDeleteChat}
         >
           <PDFUpload
             ref={uploadRef}

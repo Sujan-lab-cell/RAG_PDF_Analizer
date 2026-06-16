@@ -1,6 +1,6 @@
-import axios from 'axios'
+// import axios from 'axios'  // uncomment when backend is ready
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+// const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 /**
  * Send a chat message to the backend.
@@ -9,7 +9,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
  * @param {{ message: string, documentId?: string }} payload
  * @returns {Promise<{ answer: string, sources: Array<{ page: number, text: string }> }>}
  */
-export async function sendMessage({ message, documentId }) {
+export async function sendMessage({ message: _message, documentId: _documentId }) {  // eslint-disable-line no-unused-vars
   // ─── MOCK ────────────────────────────────────────────────────────────────
   await new Promise((r) => setTimeout(r, 1200))
   return {
@@ -21,6 +21,8 @@ export async function sendMessage({ message, documentId }) {
     ],
   }
   // ─── REAL (uncomment when backend is ready) ───────────────────────────────
+  // import axios from 'axios'
+  // const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
   // const { data } = await axios.post(`${API_BASE_URL}/chat`, {
   //   message,
   //   document_id: documentId,

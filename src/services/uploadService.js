@@ -1,6 +1,6 @@
-import axios from 'axios'
+// import axios from 'axios'  // uncomment when backend is ready
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+// const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 /**
  * Upload a PDF file to the backend.
@@ -25,6 +25,8 @@ export async function uploadPdf(file, { onProgress } = {}) {
     }, 150)
   })
   // ─── REAL (uncomment when backend is ready) ───────────────────────────────
+  // import axios from 'axios'
+  // const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
   // const formData = new FormData()
   // formData.append('file', file)
   // const { data } = await axios.post(`${API_BASE_URL}/upload`, formData, {
